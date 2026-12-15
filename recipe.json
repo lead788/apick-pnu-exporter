@@ -1,0 +1,46 @@
+{
+  "id": "apick-pnu-exporter",
+  "bin": "pnu-exporter",
+  "title": "주소 → PNU 내보내기",
+  "description": "주소 목록을 PNU(필지고유번호)와 법정동코드로 바꿔 부동산 시스템 입력용 표를 만듭니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [
+      "address"
+    ],
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_standardize",
+      "params": {
+        "address": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "표준주소",
+      "path": [
+        "normalized.full"
+      ]
+    },
+    {
+      "name": "PNU",
+      "path": [
+        "codes.pnu"
+      ]
+    },
+    {
+      "name": "법정동코드",
+      "path": [
+        "codes.bjdongCode"
+      ]
+    }
+  ],
+  "summary": []
+}

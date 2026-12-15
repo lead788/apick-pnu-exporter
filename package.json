@@ -1,0 +1,25 @@
+{
+  "name": "apick-pnu-exporter",
+  "version": "1.0.0",
+  "description": "주소 → PNU 내보내기 — 주소 목록을 PNU(필지고유번호)와 법정동코드로 바꿔 부동산 시스템 입력용 표를 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "pnu-exporter": "bin/pnu-exporter.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/pnu-exporter.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "address",
+    "pnu"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
